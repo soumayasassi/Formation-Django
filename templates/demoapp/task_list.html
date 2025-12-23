@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% for task in tasks %}
+<h2>{{task.title}}</h2>
+<p>{{task.description}}</p>
+<p> Due Date : {{task.due_date}}</p>
+<a href="{% url 'taskdetail' task.id  %}"> View Details</a>
+<a href="{% url 'taskupdate' task.id  %}"> Update</a>
+<a href="{% url 'taskdelete' task.id  %}"> Delete </a>
+{% empty %}
+<p> No Tasks available </p>
+{% endfor %}
+</body>
+</html>
